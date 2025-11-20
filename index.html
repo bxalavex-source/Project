@@ -1,0 +1,465 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Материальный склад - АИС</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="container">
+        <!-- Шапка -->
+        <header class="header">
+            <div class="header-content">
+                <h1 class="logo">
+                    <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path>
+                        <polyline points="9 22 9 12 15 12 15 22"></polyline>
+                    </svg>
+                    Материальный склад
+                </h1>
+                <nav class="nav">
+                    <button class="nav-btn active" data-page="dashboard">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <rect x="3" y="3" width="7" height="7"></rect>
+                            <rect x="14" y="3" width="7" height="7"></rect>
+                            <rect x="14" y="14" width="7" height="7"></rect>
+                            <rect x="3" y="14" width="7" height="7"></rect>
+                        </svg>
+                        Главная
+                    </button>
+                    <button class="nav-btn" data-page="products">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"></path>
+                            <line x1="3" y1="6" x2="21" y2="6"></line>
+                            <path d="M16 10a4 4 0 0 1-8 0"></path>
+                        </svg>
+                        Товары
+                    </button>
+                    <button class="nav-btn" data-page="receipts">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
+                            <polyline points="14 2 14 8 20 8"></polyline>
+                            <line x1="16" y1="13" x2="8" y2="13"></line>
+                            <line x1="16" y1="17" x2="8" y2="17"></line>
+                            <polyline points="10 9 9 9 8 9"></polyline>
+                        </svg>
+                        Поступление
+                    </button>
+                    <button class="nav-btn" data-page="issues">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+                            <polyline points="7 10 12 15 17 10"></polyline>
+                            <line x1="12" y1="15" x2="12" y2="3"></line>
+                        </svg>
+                        Выдача
+                    </button>
+                    <button class="nav-btn" data-page="reports">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <line x1="18" y1="20" x2="18" y2="10"></line>
+                            <line x1="12" y1="20" x2="12" y2="4"></line>
+                            <line x1="6" y1="20" x2="6" y2="14"></line>
+                        </svg>
+                        Отчеты
+                    </button>
+                </nav>
+            </div>
+        </header>
+
+        <!-- Основной контент -->
+        <main class="main-content">
+            <!-- Страница Главная -->
+            <div id="dashboard" class="page active">
+                <div class="page-header">
+                    <h2>Главная панель</h2>
+                    <p class="subtitle">Общая информация о складе</p>
+                </div>
+                
+                <div class="stats-grid">
+                    <div class="stat-card">
+                        <div class="stat-icon blue">
+                            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"></path>
+                                <line x1="3" y1="6" x2="21" y2="6"></line>
+                            </svg>
+                        </div>
+                        <div class="stat-info">
+                            <h3>Всего товаров</h3>
+                            <p class="stat-value" id="totalProducts">0</p>
+                        </div>
+                    </div>
+                    
+                    <div class="stat-card">
+                        <div class="stat-icon green">
+                            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <path d="M12 2v20M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"></path>
+                            </svg>
+                        </div>
+                        <div class="stat-info">
+                            <h3>Общая стоимость</h3>
+                            <p class="stat-value" id="totalValue">0 ₽</p>
+                        </div>
+                    </div>
+                    
+                    <div class="stat-card">
+                        <div class="stat-icon orange">
+                            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
+                                <polyline points="14 2 14 8 20 8"></polyline>
+                            </svg>
+                        </div>
+                        <div class="stat-info">
+                            <h3>Низкий остаток</h3>
+                            <p class="stat-value" id="lowStock">0</p>
+                        </div>
+                    </div>
+                    
+                    <div class="stat-card">
+                        <div class="stat-icon purple">
+                            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <path d="M16 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path>
+                                <circle cx="8.5" cy="7" r="4"></circle>
+                                <path d="M20 8v6M23 11h-6"></path>
+                            </svg>
+                        </div>
+                        <div class="stat-info">
+                            <h3>Операций сегодня</h3>
+                            <p class="stat-value" id="todayOperations">0</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="dashboard-sections">
+                    <div class="dashboard-section">
+                        <h3>Недавние операции</h3>
+                        <div class="table-container">
+                            <table id="recentOperationsTable">
+                                <thead>
+                                    <tr>
+                                        <th>Дата</th>
+                                        <th>Тип</th>
+                                        <th>Товар</th>
+                                        <th>Количество</th>
+                                        <th>Сумма</th>
+                                    </tr>
+                                </thead>
+                                <tbody></tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Страница Товары -->
+            <div id="products" class="page">
+                <div class="page-header">
+                    <h2>Управление товарами</h2>
+                    <div class="page-actions">
+                        <div class="search-box">
+                            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <circle cx="11" cy="11" r="8"></circle>
+                                <path d="m21 21-4.35-4.35"></path>
+                            </svg>
+                            <input type="text" id="productSearch" placeholder="Поиск товаров...">
+                        </div>
+                        <button class="btn btn-primary" onclick="openProductModal()">
+                            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <line x1="12" y1="5" x2="12" y2="19"></line>
+                                <line x1="5" y1="12" x2="19" y2="12"></line>
+                            </svg>
+                            Добавить товар
+                        </button>
+                    </div>
+                </div>
+
+                <div class="table-container">
+                    <table id="productsTable">
+                        <thead>
+                            <tr>
+                                <th>Артикул</th>
+                                <th>Наименование</th>
+                                <th>Единица</th>
+                                <th>Количество</th>
+                                <th>Минимум</th>
+                                <th>Цена</th>
+                                <th>Стоимость</th>
+                                <th>Статус</th>
+                                <th>Действия</th>
+                            </tr>
+                        </thead>
+                        <tbody></tbody>
+                    </table>
+                </div>
+            </div>
+
+            <!-- Страница Поступление -->
+            <div id="receipts" class="page">
+                <div class="page-header">
+                    <h2>Поступление товаров</h2>
+                    <button class="btn btn-primary" onclick="openReceiptModal()">
+                        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <line x1="12" y1="5" x2="12" y2="19"></line>
+                            <line x1="5" y1="12" x2="19" y2="12"></line>
+                        </svg>
+                        Новое поступление
+                    </button>
+                </div>
+
+                <div class="table-container">
+                    <table id="receiptsTable">
+                        <thead>
+                            <tr>
+                                <th>Дата</th>
+                                <th>Номер</th>
+                                <th>Поставщик</th>
+                                <th>Товаров</th>
+                                <th>Сумма</th>
+                                <th>Действия</th>
+                            </tr>
+                        </thead>
+                        <tbody></tbody>
+                    </table>
+                </div>
+            </div>
+
+            <!-- Страница Выдача -->
+            <div id="issues" class="page">
+                <div class="page-header">
+                    <h2>Выдача товаров</h2>
+                    <button class="btn btn-primary" onclick="openIssueModal()">
+                        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <line x1="12" y1="5" x2="12" y2="19"></line>
+                            <line x1="5" y1="12" x2="19" y2="12"></line>
+                        </svg>
+                        Новая выдача
+                    </button>
+                </div>
+
+                <div class="table-container">
+                    <table id="issuesTable">
+                        <thead>
+                            <tr>
+                                <th>Дата</th>
+                                <th>Номер</th>
+                                <th>Получатель</th>
+                                <th>Товаров</th>
+                                <th>Сумма</th>
+                                <th>Действия</th>
+                            </tr>
+                        </thead>
+                        <tbody></tbody>
+                    </table>
+                </div>
+            </div>
+
+            <!-- Страница Отчеты -->
+            <div id="reports" class="page">
+                <div class="page-header">
+                    <h2>Отчеты и аналитика</h2>
+                </div>
+
+                <div class="reports-grid">
+                    <div class="report-card">
+                        <h3>Остатки на складе</h3>
+                        <button class="btn btn-secondary" onclick="generateStockReport()">Сформировать отчет</button>
+                    </div>
+                    
+                    <div class="report-card">
+                        <h3>Движение товаров</h3>
+                        <div class="date-range">
+                            <input type="date" id="movementDateFrom">
+                            <span>—</span>
+                            <input type="date" id="movementDateTo">
+                        </div>
+                        <button class="btn btn-secondary" onclick="generateMovementReport()">Сформировать отчет</button>
+                    </div>
+                    
+                    <div class="report-card">
+                        <h3>Финансовый отчет</h3>
+                        <div class="date-range">
+                            <input type="date" id="financeDateFrom">
+                            <span>—</span>
+                            <input type="date" id="financeDateTo">
+                        </div>
+                        <button class="btn btn-secondary" onclick="generateFinanceReport()">Сформировать отчет</button>
+                    </div>
+                </div>
+
+                <div id="reportResults" class="report-results"></div>
+            </div>
+        </main>
+    </div>
+
+    <!-- Модальное окно товара -->
+    <div id="productModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3 id="productModalTitle">Добавить товар</h3>
+                <button class="modal-close" onclick="closeModal('productModal')">&times;</button>
+            </div>
+            <form id="productForm" class="modal-body">
+                <div class="form-group">
+                    <label>Артикул *</label>
+                    <input type="text" id="productCode" required>
+                </div>
+                <div class="form-group">
+                    <label>Наименование *</label>
+                    <input type="text" id="productName" required>
+                </div>
+                <div class="form-group">
+                    <label>Единица измерения *</label>
+                    <select id="productUnit" required>
+                        <option value="шт">шт</option>
+                        <option value="кг">кг</option>
+                        <option value="л">л</option>
+                        <option value="м">м</option>
+                        <option value="м²">м²</option>
+                        <option value="м³">м³</option>
+                        <option value="упак">упак</option>
+                    </select>
+                </div>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label>Количество *</label>
+                        <input type="number" id="productQuantity" step="0.01" min="0" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Минимальный остаток *</label>
+                        <input type="number" id="productMinStock" step="0.01" min="0" required>
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label>Цена за единицу (₽) *</label>
+                    <input type="number" id="productPrice" step="0.01" min="0" required>
+                </div>
+                <div class="form-group">
+                    <label>Описание</label>
+                    <textarea id="productDescription" rows="3"></textarea>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" onclick="closeModal('productModal')">Отмена</button>
+                    <button type="submit" class="btn btn-primary">Сохранить</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Модальное окно поступления -->
+    <div id="receiptModal" class="modal">
+        <div class="modal-content large">
+            <div class="modal-header">
+                <h3>Новое поступление</h3>
+                <button class="modal-close" onclick="closeModal('receiptModal')">&times;</button>
+            </div>
+            <form id="receiptForm" class="modal-body">
+                <div class="form-row">
+                    <div class="form-group">
+                        <label>Дата *</label>
+                        <input type="date" id="receiptDate" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Номер документа</label>
+                        <input type="text" id="receiptNumber" readonly>
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label>Поставщик *</label>
+                    <input type="text" id="receiptSupplier" required>
+                </div>
+                
+                <div class="form-section">
+                    <h4>Товары</h4>
+                    <div id="receiptItems"></div>
+                    <button type="button" class="btn btn-secondary" onclick="addReceiptItem()">
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <line x1="12" y1="5" x2="12" y2="19"></line>
+                            <line x1="5" y1="12" x2="19" y2="12"></line>
+                        </svg>
+                        Добавить товар
+                    </button>
+                </div>
+
+                <div class="form-group">
+                    <label>Примечание</label>
+                    <textarea id="receiptNote" rows="2"></textarea>
+                </div>
+
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" onclick="closeModal('receiptModal')">Отмена</button>
+                    <button type="submit" class="btn btn-primary">Сохранить</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Модальное окно выдачи -->
+    <div id="issueModal" class="modal">
+        <div class="modal-content large">
+            <div class="modal-header">
+                <h3>Новая выдача</h3>
+                <button class="modal-close" onclick="closeModal('issueModal')">&times;</button>
+            </div>
+            <form id="issueForm" class="modal-body">
+                <div class="form-row">
+                    <div class="form-group">
+                        <label>Дата *</label>
+                        <input type="date" id="issueDate" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Номер документа</label>
+                        <input type="text" id="issueNumber" readonly>
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label>Получатель *</label>
+                    <input type="text" id="issueRecipient" required>
+                </div>
+                
+                <div class="form-section">
+                    <h4>Товары</h4>
+                    <div id="issueItems"></div>
+                    <button type="button" class="btn btn-secondary" onclick="addIssueItem()">
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <line x1="12" y1="5" x2="12" y2="19"></line>
+                            <line x1="5" y1="12" x2="19" y2="12"></line>
+                        </svg>
+                        Добавить товар
+                    </button>
+                </div>
+
+                <div class="form-group">
+                    <label>Примечание</label>
+                    <textarea id="issueNote" rows="2"></textarea>
+                </div>
+
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" onclick="closeModal('issueModal')">Отмена</button>
+                    <button type="submit" class="btn btn-primary">Сохранить</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Система уведомлений -->
+    <div id="notificationContainer" class="notification-container"></div>
+
+    <!-- Конфирм диалог -->
+    <div id="confirmModal" class="modal">
+        <div class="modal-content small">
+            <div class="modal-header">
+                <h3 id="confirmTitle">Подтверждение</h3>
+            </div>
+            <div class="modal-body">
+                <p id="confirmMessage"></p>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-secondary" onclick="closeConfirmModal()">Отмена</button>
+                <button type="button" class="btn btn-primary" id="confirmOkBtn">Подтвердить</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
+
